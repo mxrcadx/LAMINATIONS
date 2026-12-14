@@ -1,0 +1,47 @@
+# Built site and local tools
+_site/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Working files live in Cornell Box and are linked from dwelling.yaml.
+# Commit exports (svg, png, jpg, webp, pdf, mp4, gif), never the working file.
+*.3dm
+*.3dmbak
+*.rhl
+*.gh
+*.ghx
+*.blend
+*.blend1
+*.psd
+*.psb
+*.afphoto
+*.afdesign
+*.afpub
+*.indd
+*.mov
+*.mkv
+*.avi
+*.zip
+*.7z
+*.rar
+
+# Licensed fonts (ABC Diatype and others) never go in git; pages fall back to system fonts.
+*.otf
+*.ttf
+*.woff
+*.woff2
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/

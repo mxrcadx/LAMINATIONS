@@ -1,0 +1,18 @@
+# One file per dwelling. Fields marked * are required before status: published.
+name: ""                 # * Dwelling name as published
+architect: ""            # * Architect or builder
+year: null               # * Year completed
+location:
+  place: ""              # * Town, region, country
+  lat: null              # decimal degrees
+  lon: null
+climate_zone: ""         # e.g. Köppen Cfa, or IECC 4A
+hazard: ""               # * heat | cold | flood | wildfire | wind | drought
+hazard_note: ""          # * One sentence: how the as-built assembly answers the hazard
+future_scenario: ""      # * The projected condition the redrawn set is designed for
+materials: []            # main materials, in order of importance
+lead: ""                 # * Participant who leads this dwelling
+reviewer: ""             # Participant who reviews it
+status: draft            # draft | in-progress | published
+box_folder: ""           # Cornell Box link to the .3dm and .blend working files
+summary: ""              # * Two or three sentences shown at the top of the page

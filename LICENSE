@@ -1,0 +1,41 @@
+This repository holds two kinds of material under two licences.
+
+1. DRAWINGS, RENDERINGS, ANIMATIONS, TEMPLATES AND TEXT
+
+The participants' own drawings, renderings, animations, template files and
+written text in this repository are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0).
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: "Laminations, Between Housing and a Changing Climate",
+Boone Mercado and Katie Marr, Cornell University AAP, 2027.
+
+Precedent material (drawings, photographs and texts by others) is not
+covered by this licence. It is cited and linked in each dwelling's
+sources.md and remains the property of its authors.
+
+2. CODE
+
+The code in site/, scripts/ and .github/ is licensed under the MIT licence:
+
+MIT License
+
+Copyright (c) 2027 Boone Mercado, Katie Marr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

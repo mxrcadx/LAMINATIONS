@@ -1,0 +1,19 @@
+# EXAMPLE. Shows how a dwelling folder becomes a page. Replace or delete
+# once the first real dwelling (01) is in progress.
+name: "Example dwelling (flood)"
+architect: "Laminations template"
+year: 2027
+location:
+  place: "Ithaca, New York, United States"
+  lat: 42.444
+  lon: -76.501
+climate_zone: "IECC 6A"
+hazard: flood
+hazard_note: "Placeholder: the as-built set shows how the wall meets the ground on a site that floods."
+future_scenario: "Placeholder: the redrawn set raises the floor above a projected higher flood line."
+materials: [concrete, timber frame, mineral wool, fibre-cement cladding]
+lead: "Boone Mercado"
+reviewer: "Katie Marr"
+status: in-progress
+box_folder: ""
+summary: "This is an example page. It shows where the assembly animation, rendering, details, construction sheet, layer list, sources and AI log of each dwelling will appear."

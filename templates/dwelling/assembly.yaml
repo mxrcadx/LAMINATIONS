@@ -1,0 +1,20 @@
+# Layers in the order they are built. One list drives the drawing keynotes,
+# the Blender animation sequence and the layer list on the web page.
+# keynote: the number in the circled keynote on the details.
+# condition: ground | floor | roof | wall (where the layer is drawn).
+# redrawn: what happens to this layer in the redrawn set (keep | change | remove | new).
+as_built:
+  - keynote: 1
+    name: ""
+    material: ""
+    thickness: ""
+    condition: ground
+    note: ""
+redrawn:
+  - keynote: 1
+    name: ""
+    material: ""
+    thickness: ""
+    condition: ground
+    change: keep
+    note: ""

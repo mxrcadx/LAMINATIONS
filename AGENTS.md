@@ -4,7 +4,7 @@ This repository is the working environment and published library of **Lamination
 
 ## What the study is
 
-Eight dwellings in regions of extreme heat, cold, flood, wildfire, high wind or drought. Each is drawn as built and redrawn for a projected future condition: three rendered isometrics and three annotated details (ground, floor, roof), a construction drawing sheet legible to a general contractor, still renderings, a 5–10 second assembly animation, and a web page reached from a QR code on the printed drawings. The drawings are the argument; the site exists so a contractor on site can go from a printed sheet to the assembly sequence on a phone.
+Six dwellings in regions of extreme heat, cold, flood, wildfire, high wind or drought. Each is drawn as built and redrawn for a projected future condition: three rendered isometrics and three annotated details (ground, floor, roof), a construction drawing sheet legible to a general contractor, still renderings, a 5–10 second assembly animation, and a web page reached from a QR code on the printed drawings. The drawings are the argument; the site exists so a contractor on site can go from a printed sheet to the assembly sequence on a phone.
 
 ## Rules
 

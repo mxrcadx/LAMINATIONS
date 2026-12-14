@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HAZARDS = ["heat", "cold", "flood", "wildfire", "wind", "drought"]
+HAZARDS = ["heat", "cold", "flood", "wildfire", "wind", "drought", "hurricane", "tornado", "permafrost", "surge", "hail", "storm"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("number", help="two-digit slot, e.g. 01")

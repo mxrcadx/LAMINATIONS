@@ -5,7 +5,7 @@ Advisor: David Costanza. Participants: Boone Mercado, Katie Marr.
 
 **See it online:** https://mxrcadx.github.io/LAMINATIONS/
 
-Eight dwellings built where heat, cold, flood, wildfire, high wind or drought shape construction are each drawn twice: as built, and redrawn for the conditions their sites are projected to face. This repository is both the study's working environment and its published library. Each dwelling has its own folder, and each folder becomes its own web page. A QR code printed on every drawing opens that page in any phone browser, with no app or account.
+Six dwellings built where heat, cold, flood, wildfire, high wind or drought shape construction are each drawn twice: as built, and redrawn for the conditions their sites are projected to face. This repository is both the study's working environment and its published library. Each dwelling has its own folder, and each folder becomes its own web page. A QR code printed on every drawing opens that page in any phone browser, with no app or account.
 
 ## Start here
 
@@ -37,7 +37,7 @@ LAMINATIONS/
 └── .github/             site build, issue forms, pin-up checklist
 ```
 
-`dwellings/00-flood-example/` is an example that shows how a folder becomes a page. It is removed once dwelling 01 is under way.
+Until the six dwellings are chosen, the site's **Library** shows example pages for the two precedent options in the Phase 01 deck (`site/examples.yaml`), with grey slots where each drawing will go. Each project page follows one layout: name, photo, abstract and concept drawing, plan, sections, construction drawing, animation, then links to research and sources, methodology, files and GitHub.
 
 ## Where things live
 

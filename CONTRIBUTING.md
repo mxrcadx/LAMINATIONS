@@ -10,8 +10,8 @@ Use the **Dwelling phase** issue form. Name the dwelling, its hazard and the pha
 
 Run `python site/new_dwelling.py NN hazard "Name" --lead "Your Name"`. It copies `templates/dwelling/` to `dwellings/NN-hazard-name/`:
 
-- `NN` is the two-digit slot number (01 to 08 for the study; later additions continue from 09).
-- `hazard` is one of `heat`, `cold`, `flood`, `wildfire`, `wind`, `drought`.
+- `NN` is the two-digit slot number (01 to 06 for the study; later additions continue from 07).
+- `hazard` is the main hazard, one of `heat`, `cold`, `flood`, `wildfire`, `wind`, `drought`, `hurricane`, `tornado`, `permafrost`, `surge`, `hail`, `storm`.
 - `name` is the dwelling's short name in lowercase, words joined with hyphens.
 
 Example: `dwellings/01-flood-elevated-house/`. The folder name becomes the permanent web address, so do not rename it once a QR code is printed.
@@ -27,15 +27,18 @@ Example: `dwellings/01-flood-elevated-house/`. The folder name becomes the perma
 | `ai-log.md` | Each AI tool used, what for, and what was found |
 | `NOTES.md` | Next steps, decisions and open questions, with dates, for whoever works on it next |
 
-File names in `as-built/` and `redrawn/` tell the site where each file goes:
+File names in `as-built/` and `redrawn/` tell the site which slot of the project page each file fills:
 
-| Name starts with | Shown as | Formats |
+| Name starts with | Slot on the page | Formats |
 |---|---|---|
-| `animation` | Assembly animation (shown first) | `.mp4`, `.webm`, `.gif` |
-| `render` | Still rendering | `.jpg`, `.png`, `.webp` |
-| `iso-ground`, `iso-floor`, `iso-roof` | Rendered isometric | `.jpg`, `.png`, `.webp`, `.svg` |
-| `detail-ground`, `detail-floor`, `detail-roof` | Annotated 2D detail | `.svg`, `.png`, `.jpg`, `.pdf` |
-| `sheet` | Construction drawing sheet (download) | `.pdf` |
+| `photo` | Photo (our own photograph or render) | `.jpg`, `.png`, `.webp` |
+| `concept` | Abstract / stakes, concept drawing | `.svg`, `.png`, `.jpg` |
+| `plan` | Plan | `.svg`, `.png`, `.jpg` |
+| `section`, `iso-ground/floor/roof`, `detail-ground/floor/roof` | Sections (a strip you swipe through, as built first) | `.svg`, `.png`, `.jpg`, `.webp` |
+| `sheet` | Construction drawing: an image shown on the page, and a `.pdf` to download | `.png`, `.jpg`, `.pdf` |
+| `animation` | Animation, shown first on a phone | `.mp4`, `.webm`, `.gif` |
+
+A slot with no file stays grey, so a page can go up before every drawing is done.
 
 Keep images under about 3 MB and animations under about 10 MB (no file may pass 10 MB), so pages load on site over a phone connection.
 

@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DWELLINGS = ROOT / "dwellings"
 ASSETS = Path(__file__).resolve().parent / "assets"
 EXAMPLES = Path(__file__).resolve().parent / "examples.yaml"
+EXAMPLE_FILES = Path(__file__).resolve().parent / "examples"   # <option>/<NN-name>/ files for example pages
 OUT = ROOT / "_site"
 
 HAZARDS = {"heat", "cold", "flood", "wildfire", "wind", "drought", "hurricane",
@@ -42,6 +43,8 @@ SETS = [("as-built", "As built"), ("redrawn", "Redrawn")]
 
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif"}
 VID = {".mp4", ".webm"}
+MODEL = {".glb"}
+MEDIA = IMG | VID | MODEL | {".pdf", ".json"}
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "mxrcadx/LAMINATIONS")
 REPO_URL = f"https://github.com/{REPO}"
@@ -77,10 +80,11 @@ def load(folder: Path) -> dict:
 
 def media(folder: Path) -> dict:
     """Sort a dwelling's exported files by name prefix, as-built first."""
-    out = {"photo": [], "concept": [], "plan": [], "sections": [], "sheet": [], "sheet_pdf": [], "animation": []}
-    if folder is None:
+    out = {"photo": [], "concept": [], "plan": [], "sections": [], "sheet": [], "sheet_pdf": [], "animation": [],
+           "model": [], "beats": [], "nodes": []}
+    if folder is None or not folder.exists():
         return out
-    for key, label in SETS:
+    for key, label in [(".", "As built")] + SETS:
         sub = folder / key
         if not sub.exists():
             continue
@@ -88,7 +92,13 @@ def media(folder: Path) -> dict:
         cut = []
         for f in files:
             stem, ext = f.stem.lower(), f.suffix.lower()
-            if stem.startswith("animation") and ext in VID | {".gif"}:
+            if stem.startswith("animation") and ext in MODEL:
+                out["model"].append((f, label))
+            elif stem.startswith("animation") and ext == ".json":
+                out["beats"].append((f, label))
+            elif stem.startswith(("animation-nodes", "nodes")) and ext in IMG:
+                out["nodes"].append((f, label))
+            elif stem.startswith("animation") and ext in VID | {".gif"}:
                 out["animation"].append((f, label))
             elif stem.startswith(("photo", "render")) and ext in IMG:
                 out["photo"].append((f, label))
@@ -118,7 +128,8 @@ def load_examples() -> list[dict]:
         ds = []
         for e in o.get("dwellings", []):
             slug = f"{e['num']}-{slugify(e['name'])}"
-            ds.append({**e, "slug": slug, "url": f"library/{o['id']}/{slug}/", "option": o["label"]})
+            ds.append({**e, "slug": slug, "url": f"library/{o['id']}/{slug}/", "option": o["label"],
+                       "folder": EXAMPLE_FILES / o["id"] / slug})
         opts.append({**o, "dwellings": ds})
     return opts
 
@@ -192,6 +203,7 @@ def page(title: str, body: str, depth: int, section: str, sub: str = "", desc: s
 </div>
 </details>
 </footer>
+<script type="module" src="{up}assets/viewer.js"></script>
 <script>
 document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {{
   const s = b.parentElement.querySelector('.strip'); s.scrollBy({{left: s.clientWidth * (+b.dataset.scroll), behavior: 'smooth'}});
@@ -250,20 +262,39 @@ def project_page(p: dict, m: dict, folder: Path | None, depth: int, extra: str) 
         cons_inner += f'<a class="dl" href="{asset(sheet_pdf, folder)}" download>Download sheet (PDF)</a>'
     construction = slot("construction", "Construction drawing", cons_inner)
 
-    anim = one("animation")
-    animation = slot("animation", "Animation",
-                     show(anim, folder, "Assembly animation") if anim else '<span class="play" aria-hidden="true"></span>',
-                     "5–10 seconds")
-    if not anim:
+    # Animation: a 3D model (animation.glb) is shown in an orbit viewer; otherwise a video;
+    # otherwise a grey slot. The timeline under it drives whichever is there.
+    model, beats, anim, nodes = one("model"), one("beats"), one("animation"), one("nodes")
+    beats_attr = f' data-beats="{asset(beats, folder)}"' if beats else ""
+    if model:
+        anim_inner = (f'<div class="stage" data-glb="{asset(model, folder)}"{beats_attr}>'
+                      '<span class="hint">Drag to turn · pinch or scroll to zoom</span></div>')
+    elif anim and anim.suffix.lower() in VID:
+        anim_inner = (f'<video class="stage-video" src="{asset(anim, folder)}"{beats_attr} muted loop playsinline '
+                      'preload="metadata"></video>')
+    elif anim:
+        anim_inner = show(anim, folder, "Assembly animation")
+    else:
+        anim_inner = ""
+    animation = slot("animation", "Animation", anim_inner or '<span class="play" aria-hidden="true"></span>')
+    if not anim_inner:
         animation = animation.replace('class="slot animation"', 'class="slot animation empty"')
+    live = bool(model or (anim and anim.suffix.lower() in VID))
+    timeline = (f'<div class="timeline{"" if live else " off"}"{beats_attr if not live else ""}>'
+                f'<button type="button" class="tl-play"{"" if live else " disabled"} aria-label="Play">Play</button>'
+                '<div class="tl-track"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Animation time"'
+                f'{"" if live else " disabled"}><div class="tl-marks"></div></div>'
+                '<span class="tl-time">0.0 s</span></div>')
+    node_graph = slot("nodes", "Node graph", show(nodes, folder, "Blender node graph") if nodes else "")
 
     up = "../" * depth
-    files = f"{REPO_URL}/tree/main/dwellings/{p['slug']}" if folder else f"{REPO_URL}/tree/main/templates/dwelling"
+    files = (f"{REPO_URL}/tree/main/{folder.relative_to(ROOT).as_posix()}" if folder and folder.exists()
+             else f"{REPO_URL}/tree/main/templates/dwelling")
     links = (f'<nav class="links"><a href="#sources">Research / sources</a><a href="{up}methodology/">Methodology</a>'
              f'<a href="{files}">Files</a><a href="{REPO_URL}">GitHub</a></nav>')
 
     return f"""<article class="project">
-{name}{photo}{abstract}{plan}{sections}{construction}{animation}
+{name}{photo}{abstract}{plan}{sections}{construction}{animation}{timeline}{node_graph}
 {links}
 </article>
 {extra}"""
@@ -321,7 +352,7 @@ def example_page(e: dict) -> str:
 <div id="sources" class="text"><h2>Research / sources</h2>
 <p>Example page. Sources and drawings are added once this dwelling is selected.</p></div>
 </section>"""
-    body = project_page(e, media(None), None, 3, extra)
+    body = project_page(e, media(e["folder"]), e["folder"], 3, extra)
     return page(f"{e['name']} · Example · Laminations", body, 3, f"{e['num']} {e['name']}",
                 f"Example page · {e['option']}", e.get("abstract", ""), "library")
 
@@ -446,6 +477,10 @@ def main() -> int:
 
     for d in ds:
         dest = OUT / "d" / d["slug"]
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in d["folder"].iterdir():
+            if f.is_file() and f.suffix.lower() in MEDIA:
+                shutil.copy2(f, dest / f.name)
         for sub, _ in SETS:
             if (d["folder"] / sub).exists():
                 shutil.copytree(d["folder"] / sub, dest / sub, ignore=shutil.ignore_patterns(".gitkeep", "*.md"))
@@ -457,6 +492,11 @@ def main() -> int:
     options = load_examples()
     for o in options:
         for e in o["dwellings"]:
+            if e["folder"].exists():
+                for f in e["folder"].iterdir():
+                    if f.is_file() and f.suffix.lower() in MEDIA:
+                        (OUT / e["url"]).mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(f, OUT / e["url"] / f.name)
             write(OUT / e["url"] / "index.html", example_page(e))
     print(f"built   {sum(len(o['dwellings']) for o in options)} example pages")
 

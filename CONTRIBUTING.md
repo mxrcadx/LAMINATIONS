@@ -108,6 +108,8 @@ File names in `as-built/` and `redrawn/` tell the site which slot of the project
 | `section`, `iso-ground/floor/roof`, `detail-ground/floor/roof` | Sections (a strip you swipe through, as built first) | `.svg`, `.png`, `.jpg`, `.webp` |
 | `sheet` | Construction drawing: an image shown on the page, and a `.pdf` to download | `.png`, `.jpg`, `.pdf` |
 | `animation` | Animation, shown first on a phone | `.mp4`, `.webm`, `.gif` |
+| `animation` (3D) | 3D viewer with orbit and zoom, played on a timeline | `.glb`, with beats in `animation-beats.json` |
+| `animation-nodes` | Node graph image under the timeline | `.png`, `.jpg` |
 
 A slot with no file stays grey, so a page can go up before every drawing is done. Keep images under about 3 MB and animations under about 10 MB (no file may pass 10 MB), so pages load on site over a phone connection.
 

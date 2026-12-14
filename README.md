@@ -9,18 +9,22 @@ Six dwellings built where heat, cold, flood, wildfire, high wind or drought shap
 
 ## Start here
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md): how a dwelling is added, named, filled in and reviewed.
-2. Find your assignment in **Issues**. Each issue is one dwelling and one phase.
-3. Read the dwelling's `NOTES.md` before you work on it, and leave notes there when you stop.
-4. Submit work as a **pull request**. Pull requests are pin-ups: the other participant reviews, and the advisor reviews drawings that change the argument. Merging puts the work online.
+1. **Get access.** Participants and the advisor: send Boone your GitHub username and accept the invitation. Future students: fork the repository. See [CONTRIBUTING.md §1](CONTRIBUTING.md#1-get-access).
+2. **Connect.** Work in the browser, in GitHub Desktop, or from the command line, all explained step by step in [CONTRIBUTING.md §2](CONTRIBUTING.md#2-connect-your-computer).
+3. **Find your assignment** in **Issues**. Each issue is one dwelling and one phase.
+4. **Read the dwelling's `NOTES.md`** before you work on it, and leave notes there when you stop.
+5. **Pin it up.** Submit work as a pull request; the other participant reviews it, and the advisor reviews drawings that change the argument. Merging puts it online ([CONTRIBUTING.md §7](CONTRIBUTING.md#7-pin-it-up)).
+
+Using Claude? It reads [AGENTS.md](AGENTS.md); ask it to "start a dwelling" or "pin this up".
 
 ## Layout
 
 ```
 LAMINATIONS/
 ├── README.md            purpose and use of the library
-├── CONTRIBUTING.md      how a new dwelling is added
+├── CONTRIBUTING.md      get access, connect, add a dwelling, pin it up
 ├── AGENTS.md            rules for Claude and other coding agents
+├── .claude/skills/      start-dwelling and pin-up, for Claude
 ├── LICENSE              CC BY 4.0 drawings · MIT code
 ├── dwellings/
 │   └── 01-flood-[name]/

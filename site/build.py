@@ -117,7 +117,7 @@ def check(d: dict) -> tuple[list[str], list[str]]:
 # ---------------------------------------------------------------- html
 
 def page(title: str, body: str, depth: int, desc: str = "") -> str:
-    up = "../" * depth
+    up = "../" * depth or "./"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -15,6 +15,7 @@ main { padding: 0 var(--pad); max-width: 1400px; margin: 0 auto; }
   position: sticky; top: 0; background: var(--bg); z-index: 2; }
 .top a { border: 0; }
 .top span { color: var(--mute); }
+@media (max-width: 560px) { .top span { display: none; } }
 footer { padding: 32px var(--pad) 48px; color: var(--mute); font-size: 12px; max-width: 760px; }
 
 /* index */

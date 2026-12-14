@@ -4,8 +4,7 @@
     python site/build.py --check    only run the checks
 
 Pages
-  /                         home
-  /library/                 every dwelling, plus an "add" tile for future ones
+  /  and /library/          the library: every dwelling, plus an "add" tile
   /methodology/             how the work is made
   /d/<folder>/              one page per folder in dwellings/, with a QR code
                             at /qr/<folder>.svg and .png (the permanent address)
@@ -161,7 +160,7 @@ def page(title: str, body: str, depth: int, section: str, sub: str = "", desc: s
     up = "../" * depth or "./"
     nav = "".join(
         f'<a href="{href}"{" class=on" if here == key else ""}>{label}</a>'
-        for key, label, href in [("library", "Library", f"{up}library/"),
+        for key, label, href in [("library", "Library", up),
                                  ("methodology", "Methodology", f"{up}methodology/"),
                                  ("github", "GitHub", REPO_URL)])
     return f"""<!DOCTYPE html>
@@ -183,8 +182,15 @@ def page(title: str, body: str, depth: int, section: str, sub: str = "", desc: s
 {body}
 </main>
 <footer class="site">
-<p>Cornell University AAP, Department of Architecture · Independent study, Spring 2027 · Advisor David Costanza · Boone Mercado, Katie Marr</p>
-<p>Drawings, renderings and animations by the participants, CC BY 4.0. Precedent material is cited and belongs to its authors.</p>
+<details class="about">
+<summary>About the study</summary>
+<div class="aboutbody">
+<p class="q">How does exposure to extreme weather shape the assembly of a dwelling, and how might that assembly be reconceived as climatic conditions intensify?</p>
+<p>Six dwellings, each drawn as built and redrawn for a changing climate. A QR code on every printed drawing opens its page here.</p>
+<div class="qr"><img src="{up}qr/_site.svg" alt="QR code for this site"><p>Scan to open on a phone</p></div>
+<p class="g">Cornell AAP, independent study, Spring 2027 · Advisor David Costanza · Boone Mercado, Katie Marr<br>Drawings by the participants, CC BY 4.0. Precedent material belongs to its authors.</p>
+</div>
+</details>
 </footer>
 <script>
 document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {{
@@ -247,7 +253,7 @@ def project_page(p: dict, m: dict, folder: Path | None, depth: int, extra: str) 
     anim = one("animation")
     animation = slot("animation", "Animation",
                      show(anim, folder, "Assembly animation") if anim else '<span class="play" aria-hidden="true"></span>',
-                     "Layers in order of construction, 5–10 seconds")
+                     "5–10 seconds")
     if not anim:
         animation = animation.replace('class="slot animation"', 'class="slot animation empty"')
 
@@ -313,7 +319,7 @@ def dwelling_page(d: dict, url: str) -> str:
 def example_page(e: dict) -> str:
     extra = f"""<section class="more">
 <div id="sources" class="text"><h2>Research / sources</h2>
-<p>This is an example page for a precedent under consideration ({esc(e['option'])}). Its sources, drawings, animation and AI log are added once the dwelling is selected with the advisor and its folder is made in the repository. Every grey slot above shows where a drawing will go.</p></div>
+<p>Example page. Sources and drawings are added once this dwelling is selected.</p></div>
 </section>"""
     body = project_page(e, media(None), None, 3, extra)
     return page(f"{e['name']} · Example · Laminations", body, 3, f"{e['num']} {e['name']}",
@@ -324,44 +330,43 @@ def example_page(e: dict) -> str:
 
 def tile(href: str, num: str, name: str, place: str, img: str = "") -> str:
     sq = f'<img src="{img}" alt="" loading="lazy">' if img else ""
-    return (f'<a class="tile" href="{href}"><div class="sq{"" if img else " empty"}">{sq}</div>'
-            f'<p>{esc(num)} {esc(name)}</p><p class="g">{esc(place)}</p></a>')
+    return (f'<a class="tile" href="{href}"><div class="sq{"" if img else " empty"}">{sq}'
+            f'<span class="cap"><span>{esc(num)} {esc(name)}</span><span class="g">{esc(place)}</span></span></div></a>')
 
 
 ADD_TILE = f"""<details class="tile add">
-<summary><div class="sq empty"><span class="plus" aria-hidden="true">+</span></div><p>Add a dwelling</p><p class="g">Future additions</p></summary>
+<summary><div class="sq empty"><span class="cap"><span>Add a dwelling</span></span><span class="plus" aria-hidden="true">+</span></div></summary>
 <div class="addbody">
-<p>The library is built to grow. Any student can add a dwelling in four steps:</p>
 <ol>
-<li>Open an issue with the Dwelling phase form: the dwelling, its hazard and the phase.</li>
-<li>Make its folder: <code>python site/new_dwelling.py NN hazard "Name"</code>. The folder name becomes the page's permanent address and QR code.</li>
-<li>Draw it with the shared Rhino, Blender and ComfyUI templates. Export the photo, concept drawing, plan, sections, construction sheet and animation into the folder, with its sources and AI log.</li>
-<li>Pin it up as a pull request. Once it is reviewed and merged, its page appears here.</li>
+<li>Open an issue.</li>
+<li>Make the folder: <code>python site/new_dwelling.py NN hazard "Name"</code></li>
+<li>Export the drawings into it, with sources and AI log.</li>
+<li>Pin it up as a pull request.</li>
 </ol>
-<p><a href="{REPO_URL}/blob/main/CONTRIBUTING.md">How to add a dwelling</a> · <a href="{REPO_URL}/issues/new/choose">Open an issue</a></p>
+<p><a href="{REPO_URL}/blob/main/CONTRIBUTING.md">Full guide</a></p>
 </div>
 </details>"""
 
 
-def library_page(real: list[dict], options: list[dict]) -> str:
+def library_page(real: list[dict], options: list[dict], depth: int = 1, pre: str = "") -> str:
     if real:
         tiles = []
         for d in real:
             m = media(d["folder"])
             first = (m["photo"] or m["sections"] or [(None, "")])[0][0]
-            img = f'../d/{esc(d["slug"])}/{asset(first, d["folder"])}' if first else ""
-            tiles.append(tile(f'../d/{esc(d["slug"])}/', d["slug"][:2], d.get("name", ""),
+            up = "../" * depth
+            img = f'{up}d/{esc(d["slug"])}/{asset(first, d["folder"])}' if first else ""
+            tiles.append(tile(f'{up}d/{esc(d["slug"])}/', d["slug"][:2], d.get("name", ""),
                               (d.get("location") or {}).get("place", ""), img))
         body = f'<section class="library"><div class="tiles">{"".join(tiles)}{ADD_TILE}</div></section>'
-        return page("Library · Laminations", body, 1, "Library", f"{len(real)} dwellings", here="library")
+        return page("Laminations", body, depth, "Library", f"{len(real)} dwellings", here="library")
 
     tabs = "".join(f'<a href="#{o["id"]}" data-opt="{o["id"]}">{esc(o["label"])}</a>' for o in options)
     groups = "".join(
         f'<div class="tiles" id="{o["id"]}">'
-        + "".join(tile(f'{o["id"]}/{e["slug"]}/', e["num"], e["name"], e["place"]) for e in o["dwellings"])
+        + "".join(tile(f'{pre}{o["id"]}/{e["slug"]}/', e["num"], e["name"], e["place"]) for e in o["dwellings"])
         + ADD_TILE + "</div>" for o in options)
     body = f"""<section class="library">
-<p class="lede">Six dwellings, each drawn as built and redrawn for a changing climate. The six are chosen with the advisor in week 1; until then each option shows example pages with grey placeholders.</p>
 <nav class="tabs">{tabs}</nav>
 {groups}
 </section>
@@ -376,32 +381,21 @@ def library_page(real: list[dict], options: list[dict]) -> str:
   addEventListener('hashchange', pick); pick();
 }})();
 </script>"""
-    return page("Library · Laminations", body, 1, "Library", "Phase 01—Precedent selection",
+    return page("Laminations", body, depth, "Library", "Phase 01—Precedent selection",
                 "Six dwellings drawn as built and redrawn for a changing climate.", "library")
-
-
-def home_page() -> str:
-    body = """<section class="home">
-<p class="q">How does exposure to extreme weather shape the assembly of a dwelling, and how might that assembly be reconceived as climatic conditions intensify?</p>
-<p class="intro">Six dwellings built where heat, cold, flood, wildfire, wind and drought shape construction, each drawn twice: as built, and redrawn for the conditions its site is projected to face. Every printed drawing carries a QR code that opens its page here, with the assembly animation, plan, sections and a downloadable construction sheet.</p>
-<p class="go"><a href="library/">Library</a><a href="methodology/">Methodology</a></p>
-<div class="qr"><img src="qr/_site.svg" alt="QR code for this site"><p>Scan to open the site on a phone.</p></div>
-</section>"""
-    return page("Laminations", body, 0, "Independent study", "Cornell AAP, Spring 2027",
-                "Six dwellings drawn as built and redrawn for a changing climate.")
 
 
 def methodology_page() -> str:
     rows = [
-        ("Phase 01", "As built", "Each dwelling is researched and modeled in Rhino layer by layer, from the sources. Details at ground, floor and roof are cut directly from the model, with a construction sheet drawn to the standard a general contractor reads on site. A pilot dwelling each comes first, to set the templates."),
-        ("Phase 02", "Resilient futures", "A future scenario is set for each site: a higher flood line, longer heat, a longer fire season. The assembly is redrawn for it and shown beside the original, so the change can be read directly."),
-        ("Phase 03", "Render + animate", "Models move into Blender for still renderings of material, light and weather, and a 5–10 second animation in which the layers appear in the order they are built. AI tools are tested for texture and atmosphere only, and every use is disclosed."),
-        ("Phase 04", "Dissemination", "This site, with a page and QR code for each dwelling; an exhibition in Milstein Hall; and the templates, released so other students can add dwellings to the library."),
+        ("Phase 01", "As built", "Model each dwelling in Rhino from its sources; cut details at ground, floor and roof; draw a construction sheet."),
+        ("Phase 02", "Resilient futures", "Set a future scenario for each site and redraw the assembly for it."),
+        ("Phase 03", "Render + animate", "Render in Blender; animate the layers in the order they are built."),
+        ("Phase 04", "Dissemination", "This site, a QR code per dwelling, an exhibition in Milstein Hall, and the templates."),
     ]
     items = "".join(f'<div class="row"><p>{esc(a)}</p><p class="g">{esc(b)}</p><p class="t">{esc(c)}</p></div>' for a, b, c in rows)
     body = f"""<section class="method">
 {items}
-<div class="row"><p>Working method</p><p class="g">Repository</p><p class="t">One shared repository holds the templates, scripts and exported work. Issues are assignments; pull requests are pin-ups, reviewed before work enters the library; the history keeps every stage of every drawing. One list of layers in order of construction drives the drawing keynotes, the animation and the layer list on each page. <a href="{REPO_URL}">See the repository</a>.</p></div>
+<div class="row"><p>Working method</p><p class="g">Repository</p><p class="t">Issues are assignments, pull requests are pin-ups. <a href="{REPO_URL}">See the repository</a>.</p></div>
 </section>"""
     return page("Methodology · Laminations", body, 1, "Methodology", "Four phases", here="methodology")
 
@@ -467,9 +461,9 @@ def main() -> int:
     print(f"built   {sum(len(o['dwellings']) for o in options)} example pages")
 
     listed = [d for d in ds if d["status"] in ("in-progress", "published")]
-    write(OUT / "library" / "index.html", library_page(listed, options))
+    write(OUT / "library" / "index.html", library_page(listed, options, 1, ""))
+    write(OUT / "index.html", library_page(listed, options, 0, "library/"))
     write(OUT / "methodology" / "index.html", methodology_page())
-    write(OUT / "index.html", home_page())
     qr(base, OUT / "qr" / "_site")
     print(f"built   home, library ({len(listed)} dwellings listed), methodology  ->  {base}")
     return 0

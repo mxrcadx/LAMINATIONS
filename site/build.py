@@ -4,13 +4,13 @@
     python site/build.py --check    only run the checks
 
 Pages
-  /  and /library/          the library: every dwelling, plus an "add" tile
+  /  and /library/          the library: every dwelling, plus a "contribute" tile
+  /contribute/              how to add a dwelling (the full guide is CONTRIBUTING.md)
   /methodology/             how the work is made
   /d/<folder>/              one page per folder in dwellings/, with a QR code
                             at /qr/<folder>.svg and .png (the permanent address)
-  /library/<option>/<NN-name>/
-                            example pages for the precedent options in
-                            site/examples.yaml, all slots as grey placeholders
+  /library/<NN-name>/       placeholder pages from site/examples.yaml, shown
+                            until the six dwellings are chosen
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DWELLINGS = ROOT / "dwellings"
 ASSETS = Path(__file__).resolve().parent / "assets"
 EXAMPLES = Path(__file__).resolve().parent / "examples.yaml"
-EXAMPLE_FILES = Path(__file__).resolve().parent / "examples"   # <option>/<NN-name>/ files for example pages
+EXAMPLE_FILES = Path(__file__).resolve().parent / "examples"   # <NN-name>/ files for placeholder pages
 OUT = ROOT / "_site"
 
 HAZARDS = {"heat", "cold", "flood", "wildfire", "wind", "drought", "hurricane",
@@ -123,15 +123,11 @@ def load_examples() -> list[dict]:
     if not EXAMPLES.exists():
         return []
     data = yaml.safe_load(EXAMPLES.read_text(encoding="utf-8")) or {}
-    opts = []
-    for o in data.get("options", []):
-        ds = []
-        for e in o.get("dwellings", []):
-            slug = f"{e['num']}-{slugify(e['name'])}"
-            ds.append({**e, "slug": slug, "url": f"library/{o['id']}/{slug}/", "option": o["label"],
-                       "folder": EXAMPLE_FILES / o["id"] / slug})
-        opts.append({**o, "dwellings": ds})
-    return opts
+    ds = []
+    for e in data.get("dwellings", []):
+        slug = f"{e['num']}-{slugify(e['name'])}"
+        ds.append({**e, "slug": slug, "url": f"library/{slug}/", "folder": EXAMPLE_FILES / slug})
+    return ds
 
 
 # ---------------------------------------------------------------- checks
@@ -352,9 +348,9 @@ def example_page(e: dict) -> str:
 <div id="sources" class="text"><h2>Research / sources</h2>
 <p>Example page. Sources and drawings are added once this dwelling is selected.</p></div>
 </section>"""
-    body = project_page(e, media(e["folder"]), e["folder"], 3, extra)
-    return page(f"{e['name']} · Example · Laminations", body, 3, f"{e['num']} {e['name']}",
-                f"Example page · {e['option']}", e.get("abstract", ""), "library")
+    body = project_page(e, media(e["folder"]), e["folder"], 2, extra)
+    return page(f"{e['name']} · Example · Laminations", body, 2, f"{e['num']} {e['name']}",
+                "Example page", e.get("abstract", ""), "library")
 
 
 # ---------------------------------------------------------------- library, home, methodology
@@ -365,55 +361,47 @@ def tile(href: str, num: str, name: str, place: str, img: str = "") -> str:
             f'<span class="cap"><span>{esc(num)} {esc(name)}</span><span class="g">{esc(place)}</span></span></div></a>')
 
 
-ADD_TILE = f"""<details class="tile add">
-<summary><div class="sq empty"><span class="cap"><span>Add a dwelling</span></span><span class="plus" aria-hidden="true">+</span></div></summary>
-<div class="addbody">
-<ol>
-<li>Open an issue.</li>
-<li>Make the folder: <code>python site/new_dwelling.py NN hazard "Name"</code></li>
-<li>Export the drawings into it, with sources and AI log.</li>
-<li>Pin it up as a pull request.</li>
-</ol>
-<p><a href="{REPO_URL}/blob/main/CONTRIBUTING.md">Full guide</a></p>
-</div>
-</details>"""
+def add_tile(up: str) -> str:
+    return (f'<a class="tile add" href="{up}contribute/"><div class="sq empty"><span class="cap"><span>Contribute</span></span>'
+            '<span class="plus" aria-hidden="true">+</span></div></a>')
 
 
-def library_page(real: list[dict], options: list[dict], depth: int = 1, pre: str = "") -> str:
+def library_page(real: list[dict], examples: list[dict], depth: int = 1) -> str:
+    up = "../" * depth
     if real:
         tiles = []
         for d in real:
             m = media(d["folder"])
             first = (m["photo"] or m["sections"] or [(None, "")])[0][0]
-            up = "../" * depth
             img = f'{up}d/{esc(d["slug"])}/{asset(first, d["folder"])}' if first else ""
             tiles.append(tile(f'{up}d/{esc(d["slug"])}/', d["slug"][:2], d.get("name", ""),
                               (d.get("location") or {}).get("place", ""), img))
-        body = f'<section class="library"><div class="tiles">{"".join(tiles)}{ADD_TILE}</div></section>'
-        return page("Laminations", body, depth, "Library", f"{len(real)} dwellings", here="library")
-
-    tabs = "".join(f'<a href="#{o["id"]}" data-opt="{o["id"]}">{esc(o["label"])}</a>' for o in options)
-    groups = "".join(
-        f'<div class="tiles" id="{o["id"]}">'
-        + "".join(tile(f'{pre}{o["id"]}/{e["slug"]}/', e["num"], e["name"], e["place"]) for e in o["dwellings"])
-        + ADD_TILE + "</div>" for o in options)
-    body = f"""<section class="library">
-<nav class="tabs">{tabs}</nav>
-{groups}
-</section>
-<script>
-(function () {{
-  const ids = [{", ".join(repr(o["id"]) for o in options)}];
-  function pick() {{
-    const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
-    ids.forEach(i => document.getElementById(i).hidden = i !== id);
-    document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.opt === id));
-  }}
-  addEventListener('hashchange', pick); pick();
-}})();
-</script>"""
-    return page("Laminations", body, depth, "Library", "Phase 01—Precedent selection",
+        sub = f"{len(real)} dwellings"
+    else:
+        tiles = [tile(f'{up}{e["url"]}', e["num"], e["name"], e["place"]) for e in examples]
+        sub = "Phase 01—Precedent selection"
+    body = f'<section class="library"><div class="tiles">{"".join(tiles)}{add_tile(up)}</div></section>'
+    return page("Laminations", body, depth, "Library", sub,
                 "Six dwellings drawn as built and redrawn for a changing climate.", "library")
+
+
+def contribute_page() -> str:
+    guide = f"{REPO_URL}/blob/main/CONTRIBUTING.md"
+    steps = [
+        ("01", "Get access", f'Make a free GitHub account. Participants are invited as collaborators; anyone else forks <a href="{REPO_URL}">the repository</a>.'),
+        ("02", "Connect", 'Work in the browser, in GitHub Desktop, or on the command line. Make a branch for your dwelling.'),
+        ("03", "Open an issue", 'Issues → New issue → Dwelling phase. Name the dwelling, its hazard and the phase.'),
+        ("04", "Make the folder", 'Run <code>python site/new_dwelling.py NN hazard "Name" --lead "Your Name"</code>, or copy <code>templates/dwelling/</code> by hand.'),
+        ("05", "Fill it in", 'Export drawings into <code>as-built/</code> and <code>redrawn/</code>, named for their slot. List every layer, source and AI use.'),
+        ("06", "Pin it up", 'Open a pull request into <code>main</code>. The other participant reviews it. Once merged, the page and its QR code go live.'),
+    ]
+    rows = "".join(f'<div class="row"><p>{a}</p><p class="g">{b}</p><p class="t">{c}</p></div>' for a, b, c in steps)
+    body = f"""<section class="method">
+{rows}
+<div class="row"><p>Guide</p><p class="g">Step by step</p><p class="t">File names, sizes, what goes where, and how to review: <a href="{guide}">the full guide on GitHub</a>.</p></div>
+</section>"""
+    return page("Contribute · Laminations", body, 1, "Contribute", "Add a dwelling",
+                "How to add a dwelling to the Laminations library.")
 
 
 def methodology_page() -> str:
@@ -489,20 +477,20 @@ def main() -> int:
         write(dest / "index.html", dwelling_page(d, url))
         print(f"built   {d['slug']}  ->  {url}")
 
-    options = load_examples()
-    for o in options:
-        for e in o["dwellings"]:
-            if e["folder"].exists():
-                for f in e["folder"].iterdir():
-                    if f.is_file() and f.suffix.lower() in MEDIA:
-                        (OUT / e["url"]).mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(f, OUT / e["url"] / f.name)
-            write(OUT / e["url"] / "index.html", example_page(e))
-    print(f"built   {sum(len(o['dwellings']) for o in options)} example pages")
+    examples = load_examples()
+    for e in examples:
+        if e["folder"].exists():
+            for f in e["folder"].iterdir():
+                if f.is_file() and f.suffix.lower() in MEDIA:
+                    (OUT / e["url"]).mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(f, OUT / e["url"] / f.name)
+        write(OUT / e["url"] / "index.html", example_page(e))
+    print(f"built   {len(examples)} example pages")
 
     listed = [d for d in ds if d["status"] in ("in-progress", "published")]
-    write(OUT / "library" / "index.html", library_page(listed, options, 1, ""))
-    write(OUT / "index.html", library_page(listed, options, 0, "library/"))
+    write(OUT / "library" / "index.html", library_page(listed, examples, 1))
+    write(OUT / "index.html", library_page(listed, examples, 0))
+    write(OUT / "contribute" / "index.html", contribute_page())
     write(OUT / "methodology" / "index.html", methodology_page())
     qr(base, OUT / "qr" / "_site")
     print(f"built   home, library ({len(listed)} dwellings listed), methodology  ->  {base}")

@@ -41,7 +41,7 @@ LAMINATIONS/
 └── .github/             site build, issue forms, pin-up checklist
 ```
 
-Until the six dwellings are chosen, the site's **Library** shows example pages for the two precedent options in the Phase 01 deck (`site/examples.yaml`), with grey slots where each drawing will go. Each project page follows one layout: name, photo, abstract and concept drawing, plan, sections, construction drawing, animation, then links to research and sources, methodology, files and GitHub.
+Until the six dwellings are chosen, the site's **Library** shows six placeholder pages from the developer-built set in the Phase 01 deck (`site/examples.yaml`), with grey slots where each drawing will go. The **Contribute** tile opens a page on how to add a dwelling, which links to [CONTRIBUTING.md](CONTRIBUTING.md). Each project page follows one layout: name, photo, abstract and concept drawing, plan, sections, construction drawing, animation, then links to research and sources, methodology, files and GitHub.
 
 ## Where things live
 

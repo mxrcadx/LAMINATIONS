@@ -1,6 +1,6 @@
 # Example page files
 
-Files for the example pages in `examples.yaml`, one folder per page: `option-01/01-wickersham-house/` and so on.
+Files for the placeholder pages in `examples.yaml`, one folder per page: `01-ranch-tract-house/` (Shafter, CA) and so on.
 The page picks up whatever is here when the site builds.
 
 | File | Shows as |

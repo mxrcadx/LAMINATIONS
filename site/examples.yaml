@@ -1,36 +1,18 @@
-# Example project pages for the precedent options in the Phase 01 deck
-# (Figma, COURSE OUTLINE_V2: OPTION 01 / 02 THUMBNAILS and RATIONALE).
-# They show what each dwelling page will look like before any drawing exists:
-# every image slot is a grey placeholder. Remove an option once the six
-# dwellings are chosen and their folders are made in dwellings/.
-options:
-  - id: option-01
-    label: "Option 01—Vernacular"
-    dwellings:
-      - {num: "01", name: "Wickersham House", place: "Fairbanks, AK", zone: "Zone 8 subarctic", hazard: "Permafrost thaw",
-         abstract: "A 1904 timber-frame house on discontinuous permafrost. Its floor-to-ground junction tests what happens when frozen ground stops bearing."}
-      - {num: "02", name: "Castle Cabin, Holzwarth", place: "Grand Lake, CO", zone: "Zone 7 very cold", hazard: "Wildfire",
-         abstract: "Saddle-notched log walls and a wood-shingle roof near the path of the 2020 East Troublesome Fire. An assembly to test against embers and radiant heat."}
-      - {num: "03", name: "Martinez Hacienda", place: "Taos, NM", zone: "Zone 5B cool-dry", hazard: "Drought, heat",
-         abstract: "Adobe walls and earthen flat roofs around courtyards rely on thermal mass and seasonal moisture, both strained by megadrought and hotter summers."}
-      - {num: "04", name: "Dowse Sod House", place: "Comstock, NE", zone: "Zone 5A cold", hazard: "Tornado, drought",
-         abstract: "A 1900 Great Plains soddy with load-bearing walls of stacked sod: the heavy, earth-bound opposite of the light frame that tornadoes destroy."}
-      - {num: "05", name: "Madame John's Legacy", place: "New Orleans, LA", zone: "Zone 2A hot-humid", hazard: "Flood, hurricane",
-         abstract: "A raised Creole house of c. 1788, brick-between-posts above a masonry ground floor, built to keep living space above water and open to moving air."}
-      - {num: "06", name: "Rawlings House", place: "Cross Creek, FL", zone: "Zone 2A hot-humid", hazard: "Heat, hurricane",
-         abstract: "A cracker farmhouse on piers with breezeway, screened porches and a wide-eave metal roof: passive cooling that is light and exposed to uplift."}
-  - id: option-02
-    label: "Option 02—Developer-built"
-    dwellings:
-      - {num: "01", name: "Ranch Tract House", place: "Shafter, CA", zone: "Zone 3B warm-dry", hazard: "Heat, drought",
-         abstract: "The single-storey wood-frame stucco ranch is the default tract house of California's Central Valley, where heat waves and drought are lengthening."}
-      - {num: "02", name: "Stucco Tract House", place: "Gilbert, AZ", zone: "Zone 2B hot-dry", hazard: "Extreme heat",
-         abstract: "Slab on grade, stucco over wood frame, concrete tile roof: the Sun Corridor production house, in the hottest large metro in the country."}
-      - {num: "03", name: "Brick-Veneer Ranch", place: "Tulsa, OK", zone: "Zone 3A warm-humid", hazard: "Tornado, hail",
-         abstract: "Brick veneer over a light wood frame on a slab. Its roof-to-wall connection is where tornado and hail damage begins."}
-      - {num: "04", name: "Braeswood Suburban House", place: "Houston, TX", zone: "Zone 2A hot-humid", hazard: "Flood",
-         abstract: "A prewar subdivision house beside Brays Bayou, in a neighborhood flooded repeatedly, including during Hurricane Harvey in 2017."}
-      - {num: "05", name: "CBS Ranch", place: "Miami-Dade, FL", zone: "Zone 1A very hot-humid", hazard: "Hurricane, surge",
-         abstract: "Concrete block and stucco, the postwar South Florida standard whose roofs failed in Hurricane Andrew (1992) and reshaped the Florida Building Code."}
-      - {num: "06", name: "Levitt Cape Cod", place: "Levittown, NY", zone: "Zone 4A mixed-humid", hazard: "Nor'easter, heat",
-         abstract: "The 1947 mass-produced Cape on a slab, prototype of the American subdivision, now facing heavier storms and hotter summers on Long Island."}
+# Placeholder project pages shown in the library until the six dwellings are
+# chosen. For now they are the developer-built set from the Phase 01 deck
+# (Figma, COURSE OUTLINE_V2: OPTION 02). Every image slot is a grey placeholder.
+# Files for a page go in site/examples/<NN-name>/ (see site/examples/README.md).
+# Remove this file once the six dwellings have folders in dwellings/.
+dwellings:
+  - {num: "01", name: "Ranch Tract House", place: "Shafter, CA", zone: "Zone 3B warm-dry", hazard: "Heat, drought",
+     abstract: "The single-storey wood-frame stucco ranch is the default tract house of California's Central Valley, where heat waves and drought are lengthening."}
+  - {num: "02", name: "Stucco Tract House", place: "Gilbert, AZ", zone: "Zone 2B hot-dry", hazard: "Extreme heat",
+     abstract: "Slab on grade, stucco over wood frame, concrete tile roof: the Sun Corridor production house, in the hottest large metro in the country."}
+  - {num: "03", name: "Brick-Veneer Ranch", place: "Tulsa, OK", zone: "Zone 3A warm-humid", hazard: "Tornado, hail",
+     abstract: "Brick veneer over a light wood frame on a slab. Its roof-to-wall connection is where tornado and hail damage begins."}
+  - {num: "04", name: "Braeswood Suburban House", place: "Houston, TX", zone: "Zone 2A hot-humid", hazard: "Flood",
+     abstract: "A prewar subdivision house beside Brays Bayou, in a neighborhood flooded repeatedly, including during Hurricane Harvey in 2017."}
+  - {num: "05", name: "CBS Ranch", place: "Miami-Dade, FL", zone: "Zone 1A very hot-humid", hazard: "Hurricane, surge",
+     abstract: "Concrete block and stucco, the postwar South Florida standard whose roofs failed in Hurricane Andrew (1992) and reshaped the Florida Building Code."}
+  - {num: "06", name: "Levitt Cape Cod", place: "Levittown, NY", zone: "Zone 4A mixed-humid", hazard: "Nor'easter, heat",
+     abstract: "The 1947 mass-produced Cape on a slab, prototype of the American subdivision, now facing heavier storms and hotter summers on Long Island."}

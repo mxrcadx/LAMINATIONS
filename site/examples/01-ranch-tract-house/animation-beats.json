@@ -1,1 +1,1 @@
-{"fps": 24, "markers": [{"frame": 1, "name": "Assembled"}, {"frame": 18, "name": "Explode"}, {"frame": 100, "name": "Rails draw on"}, {"frame": 114, "name": "Hold apart"}, {"frame": 146, "name": "Rails pull back"}, {"frame": 158, "name": "Reassemble"}, {"frame": 226, "name": "Assembled"}]}
+{"fps": 24, "markers": [{"frame": 1, "name": "Assembled"}, {"frame": 24, "name": "Explode"}, {"frame": 150, "name": "Hold apart"}, {"frame": 200, "name": "Reassemble"}, {"frame": 326, "name": "Assembled"}]}

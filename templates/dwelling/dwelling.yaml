@@ -14,5 +14,5 @@ materials: []            # main materials, in order of importance
 lead: ""                 # * Participant who leads this dwelling
 reviewer: ""             # Participant who reviews it
 status: draft            # draft | in-progress | published
-box_folder: ""           # Cornell Box link to the .3dm and .blend working files
+working_files: ""        # optional link to where the .3dm and .blend working files are kept
 summary: ""              # * Two or three sentences shown at the top of the page

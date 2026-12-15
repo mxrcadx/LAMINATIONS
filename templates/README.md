@@ -5,7 +5,7 @@ Shared starting files, so every dwelling is drawn, rendered and animated the sam
 | Folder | What goes in it | Status |
 |---|---|---|
 | `dwelling/` | The folder every new dwelling is copied from | ready |
-| `rhino/` | Rhino detail and construction-sheet template, layer standard, line weights. Large `.3dm` files stay in Box; this folder holds the small template and its guide | to make during the pilot |
+| `rhino/` | Rhino detail and construction-sheet template, layer standard, line weights. Large `.3dm` files stay out of git; this folder holds the small template and its guide | to make during the pilot |
 | `blender/` | Material library, lighting and the assembly-animation setup that reads `assembly.yaml` | to make during the pilot |
 | `comfyui/` | Node graphs (`.json`) for texture and atmosphere passes conditioned on depth, normal and line renders | to make in phase 03 |
 

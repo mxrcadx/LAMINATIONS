@@ -14,7 +14,7 @@ What to look at first:
 - [ ] Every construction fact traces to an entry in `sources.md`. Architects and photographers are credited.
 - [ ] Every AI use is in `ai-log.md` (tool, what for, what was kept, what it was checked against).
 - [ ] Only our own drawings, renders and animations are committed; precedent images are linked, not copied.
-- [ ] No file over 10 MB; working files (`.3dm`, `.blend`) are in Box and linked from `dwelling.yaml`.
+- [ ] No file over 10 MB; working files (`.3dm`, `.blend`) are not committed.
 - [ ] `NOTES.md` updated.
 
 ## Review

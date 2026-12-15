@@ -5,7 +5,7 @@ __pycache__/
 .venv/
 venv/
 
-# Working files live in Cornell Box and are linked from dwelling.yaml.
+# Working files stay out of git; link where they are kept from dwelling.yaml (working_files).
 # Commit exports (svg, png, jpg, webp, pdf, mp4, gif), never the working file.
 *.3dm
 *.3dmbak

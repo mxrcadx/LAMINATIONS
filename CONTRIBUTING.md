@@ -2,7 +2,7 @@
 
 This page explains how to get into the repository, connect your computer to it, and add to it. It is written for the two participants during the semester and for any student who extends the library later. You don't need to know git: each step says what to click or type.
 
-The repository is public. Anyone can read everything in it, including its history. Large working files stay in Cornell Box. What you add is shared under the repository's licences: CC BY 4.0 for drawings, renderings, animations and text, MIT for code (see [LICENSE](LICENSE)).
+The repository is public. Anyone can read everything in it, including its history. Large working files (Rhino, Blender, Affinity, Photoshop) stay out of it. What you add is shared under the repository's licences: CC BY 4.0 for drawings, renderings, animations and text, MIT for code (see [LICENSE](LICENSE)).
 
 ## 1. Get access
 
@@ -68,7 +68,7 @@ Claude Code reads `AGENTS.md` and follows the same rules. Ask it to "start a dwe
 | exported drawings, renders, animations, construction sheets | in git, in the dwelling's `as-built/` or `redrawn/` | each file under 10 MB; images about 3 MB |
 | layer list, metadata, sources, AI log, notes | in git, in the dwelling's folder | |
 | shared Rhino, Blender and ComfyUI templates, scripts | in git, `templates/` and `scripts/` | through their own pull request |
-| Rhino `.3dm`, Blender `.blend`, Affinity, Photoshop working files | Cornell Box, linked from `dwelling.yaml` (`box_folder`) | `.gitignore` blocks these types |
+| Rhino `.3dm`, Blender `.blend`, Affinity, Photoshop working files | not in git; keep them on your own drive, and link a shared folder from `dwelling.yaml` (`working_files`) if there is one | `.gitignore` blocks these types |
 | precedent drawings and photographs by others | not copied; cited and linked in `sources.md` | |
 | licensed fonts (ABC Diatype) | nowhere shared | pages fall back to system fonts |
 | passwords, keys | nowhere shared | |
@@ -91,7 +91,7 @@ Example: `dwellings/01-permafrost-wickersham-house/`. The folder name becomes th
 
 | File | What goes in it |
 |---|---|
-| `dwelling.yaml` | Name, architect, year, location, hazard, future scenario, materials, status, link to the Box folder |
+| `dwelling.yaml` | Name, architect, year, location, hazard, future scenario, materials, status, optional link to the working files |
 | `assembly.yaml` | Every layer in order of construction, with its keynote number and material |
 | `as-built/`, `redrawn/` | Exported files, named as below |
 | `sources.md` | Every drawing, photograph and text each drawing is based on, with credits |

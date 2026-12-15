@@ -28,7 +28,7 @@ LAMINATIONS/
 ├── LICENSE              CC BY 4.0 drawings · MIT code
 ├── dwellings/
 │   └── 01-flood-[name]/
-│       ├── dwelling.yaml    location, hazard, materials, status, Box link
+│       ├── dwelling.yaml    location, hazard, materials, status, working-files link
 │       ├── assembly.yaml    layers in order of construction
 │       ├── as-built/        details, render, sheet, animation
 │       ├── redrawn/         the same set, future scenario
@@ -49,7 +49,7 @@ Until the six dwellings are chosen, the site's **Library** shows six placeholder
 |---|---|
 | Exported drawings, renders, animations, sheets (each file under 10 MB) | here, in the dwelling's `as-built/` or `redrawn/` |
 | Layer lists, metadata, sources, AI log, notes | here, in the dwelling's folder |
-| Rhino `.3dm`, Blender `.blend`, Affinity and Photoshop working files | Cornell Box, linked from `dwelling.yaml` (`box_folder`) |
+| Rhino `.3dm`, Blender `.blend`, Affinity and Photoshop working files | not in git; optionally linked from `dwelling.yaml` (`working_files`) |
 | Precedent drawings and photographs by others | not copied; cited and linked in `sources.md` |
 | Licensed fonts (ABC Diatype) | installed locally only; pages fall back to system fonts |
 | Shared templates and scripts | `templates/`, `scripts/` |

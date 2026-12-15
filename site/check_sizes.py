@@ -25,7 +25,7 @@ for f in files:
     if parts[0] == "dwellings" and len(parts) > 2:
         per[parts[1]] += s
 for f, s in bad:
-    print(f"TOO LARGE  {f}  {s / 2**20:.1f} MB (limit 10 MB). Compress it, or keep it in Box and link it.")
+    print(f"TOO LARGE  {f}  {s / 2**20:.1f} MB (limit 10 MB). Compress it, or keep it out of git and link it.")
 for d, s in per.items():
     if s > DWELLING_LIMIT:
         print(f"note       dwellings/{d} is {s / 2**20:.0f} MB in total")
